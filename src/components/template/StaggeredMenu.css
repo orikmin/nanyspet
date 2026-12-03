@@ -24,10 +24,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 2em;
+  padding: 1rem 1.25rem;
   background: transparent;
   pointer-events: none;
   z-index: 20;
+}
+
+@media (min-width: 640px) {
+  .staggered-menu-header {
+    padding: 1.5rem 2rem;
+  }
 }
 
 .staggered-menu-header > * {
@@ -38,6 +44,12 @@
   display: flex;
   align-items: center;
   user-select: none;
+  background: rgba(253, 251, 247, 0.94);
+  border: 1px solid #ded3c1;
+  padding: 0.45rem;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgb(24 36 30 / 0.08);
+  backdrop-filter: blur(8px);
 }
 
 .sm-logo-img {
@@ -51,12 +63,17 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  background: transparent;
-  border: none;
+  gap: 0.45rem;
+  background: rgba(253, 251, 247, 0.94);
+  border: 1px solid #ded3c1;
+  border-radius: 9999px;
+  padding: 0.65rem 1.1rem;
+  box-shadow: 0 4px 14px rgb(24 36 30 / 0.08);
+  backdrop-filter: blur(8px);
   cursor: pointer;
-  color: #e9e9ef;
-  font-weight: 500;
+  color: #18241e;
+  font-weight: 600;
+  font-size: 0.9rem;
   line-height: 1;
   overflow: visible;
 }
@@ -269,19 +286,18 @@
 
 .sm-panel-item {
   position: relative;
-  color: #000;
-  font-weight: 600;
-  font-size: 3.5rem;
+  color: #18241E;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
   cursor: pointer;
-  line-height: 1;
-  letter-spacing: -2px;
-  text-transform: uppercase;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   transition:
     background 0.25s,
     color 0.25s;
   display: inline-block;
   text-decoration: none;
-  padding-right: 1.4em;
+  padding-right: 0.75em;
 }
 
 .staggered-menu-panel .sm-socials-list .sm-socials-link {
@@ -341,10 +357,6 @@
   .sm-prelayers {
     width: 100%;
   }
-
-  .staggered-menu-wrapper[data-open] .sm-logo-img {
-    filter: invert(100%);
-  }
 }
 
 @media (max-width: 640px) {
@@ -352,9 +364,5 @@
     width: 100%;
     left: 0;
     right: 0;
-  }
-
-  .staggered-menu-wrapper[data-open] .sm-logo-img {
-    filter: invert(100%);
   }
 }

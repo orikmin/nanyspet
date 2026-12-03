@@ -193,7 +193,8 @@ const BlurText = ({
   loopDelay = 2,
   color,
   fromColor,
-  focusOnHover = false
+  focusOnHover = false,
+  tag = 'p'
 }) => {
   const ref = useRef(null);
   const [phase, setPhase] = useState(() => startPhase(trigger));
@@ -369,9 +370,11 @@ const BlurText = ({
     };
   };
 
+  const Tag = tag || 'p';
+
   return (
     <MotionConfig reducedMotion="user">
-      <p
+      <Tag
         ref={ref}
         className={className}
         style={{ display: 'flex', flexWrap: 'wrap', color, cursor: trigger === 'click' ? 'pointer' : undefined }}
@@ -389,7 +392,7 @@ const BlurText = ({
             {indices.map(renderPiece)}
           </span>
         ))}
-      </p>
+      </Tag>
     </MotionConfig>
   );
 };

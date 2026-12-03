@@ -4,15 +4,49 @@
 
 @layer base {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
   }
 
   * {
-    @apply border-zinc-200 dark:border-zinc-800;
+    @apply border-sand-200;
+  }
+
+  html {
+    background-color: #FDFBF7;
+    color: #18241E;
+    overflow-x: clip;
   }
 
   body {
-    @apply bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900 min-h-screen;
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    @apply bg-[#FDFBF7] text-[#18241E] font-sans antialiased min-h-screen overflow-x-clip;
+  }
+
+  ::selection {
+    background-color: #2E7D5B;
+    color: #FDFBF7;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #F4EFE6;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #C8B9A0;
+    border-radius: 9999px;
+    border: 2px solid #F4EFE6;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3A6B56;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }

@@ -1,54 +1,76 @@
-// @ts-nocheck
-import { Button } from '@/components/ui/Button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card'
-import { ArrowRight, Code2, Sparkles } from 'lucide-react'
+import { HeroSection } from '@/components/sections/HeroSection'
+import { AboutBiaSection } from '@/components/sections/AboutBiaSection'
+import { ServicesSection } from '@/components/sections/ServicesSection'
+import { FlexiblePlanSection } from '@/components/sections/FlexiblePlanSection'
+import { DaycareRoutineSection } from '@/components/sections/DaycareRoutineSection'
+import { GallerySection } from '@/components/sections/GallerySection'
+import { FeedbacksSection } from '@/components/sections/FeedbacksSection'
+import { SafetyRulesSection } from '@/components/sections/SafetyRulesSection'
+import { Footer } from '@/components/sections/Footer'
+import { StaggeredMenu, WhatsAppFloat } from '@/components/template'
+import {
+  BRAND_INFO,
+  LOGO_MEDIA,
+  SECTION_LINKS,
+  buildWhatsAppLink,
+} from '@/data/petHotelData'
 
 export default function App() {
+  const menuItems = SECTION_LINKS.map((item) => ({
+    label: item.label,
+    link: item.href,
+    ariaLabel: `Ir para ${item.label}`,
+  }))
+
+  const socialItems = [
+    {
+      label: 'WhatsApp',
+      link: buildWhatsAppLink(
+        'Olá Tia Bia! Vim pelo site da Nanys Pet Hotel e gostaria de conversar.'
+      ),
+    },
+    {
+      label: 'Instagram',
+      link: BRAND_INFO.instagramUrl,
+    },
+  ]
+
   return (
-    <div className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 flex flex-col items-center justify-center p-6 selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-950">
-      <main className="max-w-xl w-full text-center space-y-8">
-        {/* Title & Subtitle */}
-        <div className="space-y-3">
-          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-zinc-950 dark:text-white">
-            Web Template
-          </h1>
-          <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed font-sans">
-            Base inicial limpa em React, TypeScript e Tailwind CSS. Pronto para você construir a sua aplicação.
-          </p>
-        </div>
+    <div className="min-h-screen w-full bg-[#FDFBF7] text-[#18241E] flex flex-col overflow-x-clip">
+      <a
+        href="#conteudo-principal"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-24 focus:z-50 focus:rounded-xl focus:bg-[#2E7D5B] focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-[#FDFBF7] focus:shadow-card"
+      >
+        Pular para o conteúdo principal
+      </a>
 
-        {/* Simple Template Card */}
-        <Card className="text-left">
-          <CardHeader>
-            <div className="flex items-center gap-2 text-zinc-900 dark:text-zinc-100 font-medium text-sm">
-              <Code2 className="w-4 h-4 text-zinc-500" />
-              <CardTitle className="text-base">Como começar</CardTitle>
-            </div>
-            <CardDescription>
-              Edite o arquivo <code className="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded text-zinc-800 dark:text-zinc-200">src/App.tsx</code> para começar a criar suas telas e componentes.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-3 text-xs text-zinc-500 font-mono">
-            <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60">
-              <code>src/components/</code> — Seus componentes reutilizáveis
-            </div>
-            <div className="p-3 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 border border-zinc-200/60 dark:border-zinc-700/60">
-              <code>references/</code> — Suas referências visuais e design.md
-            </div>
-          </CardContent>
-        </Card>
+      <StaggeredMenu
+        isFixed={true}
+        position="right"
+        logoUrl={LOGO_MEDIA.src}
+        colors={['#E6F2EC', '#2E7D5B']}
+        accentColor="#2E7D5B"
+        menuButtonColor="#18241E"
+        openMenuButtonColor="#18241E"
+        changeMenuColorOnOpen={true}
+        displayItemNumbering={false}
+        items={menuItems}
+        socialItems={socialItems}
+      />
 
-        {/* Minimal Action */}
-        <div className="flex items-center justify-center gap-3">
-          <Button
-            variant="outline"
-            size="md"
-            onClick={() => document.documentElement.classList.toggle('dark')}
-          >
-            Alternar Tema
-          </Button>
-        </div>
+      <main id="conteudo-principal" className="flex-1">
+        <HeroSection />
+        <AboutBiaSection />
+        <ServicesSection />
+        <FlexiblePlanSection />
+        <DaycareRoutineSection />
+        <GallerySection />
+        <FeedbacksSection />
+        <SafetyRulesSection />
       </main>
+
+      <Footer />
+      <WhatsAppFloat />
     </div>
   )
 }

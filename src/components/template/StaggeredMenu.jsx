@@ -373,12 +373,18 @@ export const StaggeredMenu = ({
       <header className="staggered-menu-header" aria-label="Main navigation header">
         <div className="sm-logo" aria-label="Logo">
           <img
-            src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
-            alt="Logo"
+            src={logoUrl || '/images/icone-logo.svg'}
+            alt="Nanys Pet Hotel"
             className="sm-logo-img"
             draggable={false}
             width={110}
-            height={24}
+            height={32}
+            onError={e => {
+              if (e.currentTarget.dataset.fallbackApplied !== 'true') {
+                e.currentTarget.dataset.fallbackApplied = 'true';
+                e.currentTarget.src = '/images/icone-logo.svg';
+              }
+            }}
           />
         </div>
         <button
@@ -412,7 +418,13 @@ export const StaggeredMenu = ({
             {items && items.length ? (
               items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={it.label + idx}>
-                  <a className="sm-panel-item" href={it.link} aria-label={it.ariaLabel} data-index={idx + 1}>
+                  <a
+                    className="sm-panel-item"
+                    href={it.link}
+                    aria-label={it.ariaLabel}
+                    data-index={idx + 1}
+                    onClick={closeMenu}
+                  >
                     <span className="sm-panel-itemLabel">{it.label}</span>
                   </a>
                 </li>

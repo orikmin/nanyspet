@@ -1,7 +1,7 @@
-import React, { useId } from 'react'
+import { useId, type HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
-export interface LiquidGlassProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface LiquidGlassProps extends HTMLAttributes<HTMLDivElement> {
   radius?: number
   scale?: number
   aberration?: number

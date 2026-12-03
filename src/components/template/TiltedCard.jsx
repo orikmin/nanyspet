@@ -50,6 +50,7 @@ export const TiltedCardLayer = ({ depth = 20, className = '', style, children })
 
 const TiltedCard = ({
   imageSrc,
+  fallbackSrc,
   altText = 'Tilted card image',
   captionText = '',
   containerHeight = '300px',
@@ -522,6 +523,12 @@ const TiltedCard = ({
               src={imageSrc}
               alt={altText}
               draggable={false}
+              onError={e => {
+                if (fallbackSrc && e.currentTarget.dataset.fallbackApplied !== 'true') {
+                  e.currentTarget.dataset.fallbackApplied = 'true';
+                  e.currentTarget.src = fallbackSrc;
+                }
+              }}
               style={{
                 '--tc-depth': -24,
                 top: `-${bleed}px`,
